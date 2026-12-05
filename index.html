@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI剩食創意主廚 - Smart Fridge Chef</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 頭部 -->
+        <div class="header">
+            <div class="header-icon">👨‍🍳</div>
+            <h1>Smart Fridge Chef</h1>
+            <p class="tagline">AI 剩食創意主廚 - 將冰箱剩食轉變為美味料理 🍳</p>
+        </div>
+ 
+        <!-- 錯誤提示 -->
+        <div id="errorMessage" class="error-message">
+            <strong>⚠️ 錯誤：</strong><span id="errorText"></span>
+        </div>
+ 
+        <!-- 輸入介面 -->
+        <div id="inputSection" class="input-section">
+            <!-- 食材卡片 -->
+            <div class="card">
+                <div class="card-title">
+                    <span class="card-title-icon">🥘</span>
+                    輸入食材
+                </div>
+                <div class="ingredient-input-section">
+                    <input
+                        type="text"
+                        id="ingredientInput"
+                        placeholder="例如：半條苦瓜、臨期優格、一罐鮪魚..."
+                        autocomplete="off"
+                    />
+                    <button class="btn-add" onclick="addIngredient()">新增</button>
+                </div>
+                <div id="ingredientsContainer" class="ingredients-container"></div>
+
+                <!-- 備料備註 -->
+                <div class="allergen-notes-section">
+                    <label for="allergenNotes">📝 備料備註（過敏原、不想加的食材）</label>
+                    <textarea
+                        id="allergenNotes"
+                        placeholder="例如：對蝦過敏、不要加薑、不喜歡香菜..."
+                        rows="2"
+                    ></textarea>
+                </div>
+            </div>
+ 
+            <!-- 食材分類選單 -->
+            <div class="card">
+                <div class="card-title">
+                    <span class="card-title-icon">🥬</span>
+                    或從分類選擇
+                </div>
+ 
+                <!-- 葉菜類 -->
+                <div class="ingredient-category">
+                    <div class="category-title">🌿 葉菜類</div>
+                    <div class="category-items">
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="菠菜" onchange="addIngredientFromCheckbox(this)" />
+                            <label>菠菜</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="青江菜" onchange="addIngredientFromCheckbox(this)" />
+                            <label>青江菜</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="高麗菜" onchange="addIngredientFromCheckbox(this)" />
+                            <label>高麗菜</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="生菜" onchange="addIngredientFromCheckbox(this)" />
+                            <label>生菜</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="油菜" onchange="addIngredientFromCheckbox(this)" />
+                            <label>油菜</label>
+                        </div>
+                    </div>
+                </div>
+ 
+                <!-- 根莖類 -->
+                <div class="ingredient-category">
+                    <div class="category-title">🥕 根莖類</div>
+                    <div class="category-items">
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="胡蘿蔔" onchange="addIngredientFromCheckbox(this)" />
+                            <label>胡蘿蔔</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="馬鈴薯" onchange="addIngredientFromCheckbox(this)" />
+                            <label>馬鈴薯</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="地瓜" onchange="addIngredientFromCheckbox(this)" />
+                            <label>地瓜</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="洋蔥" onchange="addIngredientFromCheckbox(this)" />
+                            <label>洋蔥</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="蒜頭" onchange="addIngredientFromCheckbox(this)" />
+                            <label>蒜頭</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="生薑" onchange="addIngredientFromCheckbox(this)" />
+                            <label>生薑</label>
+                        </div>
+                    </div>
+                </div>
+ 
+                <!-- 花果類 -->
+                <div class="ingredient-category">
+                    <div class="category-title">🥦 花果類</div>
+                    <div class="category-items">
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="花椰菜" onchange="addIngredientFromCheckbox(this)" />
+                            <label>花椰菜</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="苦瓜" onchange="addIngredientFromCheckbox(this)" />
+                            <label>苦瓜</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="茄子" onchange="addIngredientFromCheckbox(this)" />
+                            <label>茄子</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="番茄" onchange="addIngredientFromCheckbox(this)" />
+                            <label>番茄</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="青椒" onchange="addIngredientFromCheckbox(this)" />
+                            <label>青椒</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="玉米" onchange="addIngredientFromCheckbox(this)" />
+                            <label>玉米</label>
+                        </div>
+                    </div>
+                </div>
+ 
+                <!-- 水果 -->
+                <div class="ingredient-category">
+                    <div class="category-title">🍎 水果</div>
+                    <div class="category-items">
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="蘋果" onchange="addIngredientFromCheckbox(this)" />
+                            <label>蘋果</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="葡萄" onchange="addIngredientFromCheckbox(this)" />
+                            <label>葡萄</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="柑橘" onchange="addIngredientFromCheckbox(this)" />
+                            <label>柑橘</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="香蕉" onchange="addIngredientFromCheckbox(this)" />
+                            <label>香蕉</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="草莓" onchange="addIngredientFromCheckbox(this)" />
+                            <label>草莓</label>
+                        </div>
+                    </div>
+                </div>
+ 
+                <!-- 蛋白質類 -->
+                <div class="ingredient-category">
+                    <div class="category-title">🥚 蛋白質類</div>
+                    <div class="category-items">
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="雞蛋" onchange="addIngredientFromCheckbox(this)" />
+                            <label>雞蛋</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="豆腐" onchange="addIngredientFromCheckbox(this)" />
+                            <label>豆腐</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="雞肉" onchange="addIngredientFromCheckbox(this)" />
+                            <label>雞肉</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="牛肉" onchange="addIngredientFromCheckbox(this)" />
+                            <label>牛肉</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="豬肉" onchange="addIngredientFromCheckbox(this)" />
+                            <label>豬肉</label>
+                        </div>
+                    </div>
+                </div>
+ 
+                <!-- 乳製品 -->
+                <div class="ingredient-category">
+                    <div class="category-title">🥛 乳製品</div>
+                    <div class="category-items">
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="牛奶" onchange="addIngredientFromCheckbox(this)" />
+                            <label>牛奶</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="優格" onchange="addIngredientFromCheckbox(this)" />
+                            <label>優格</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="起司" onchange="addIngredientFromCheckbox(this)" />
+                            <label>起司</label>
+                        </div>
+                        <div class="ingredient-checkbox">
+                            <input type="checkbox" value="奶油" onchange="addIngredientFromCheckbox(this)" />
+                            <label>奶油</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title">
+                    <span class="card-title-icon">⚙️</span>
+                    料理約束條件
+                </div>
+ 
+                <div class="options-grid">
+                    <!-- 烹飪時間 -->
+                    <div class="option-group">
+                        <label>🕐 預計烹飪時間</label>
+                        <select id="cookingTime">
+                            <option value="15">15 分鐘</option>
+                            <option value="30" selected>30 分鐘</option>
+                            <option value="45">45 分鐘</option>
+                            <option value="60">60 分鐘以上</option>
+                        </select>
+                    </div>
+ 
+                    <!-- 難度等級 -->
+                    <div class="option-group">
+                        <label>📊 料理難度</label>
+                        <select id="difficulty">
+                            <option value="easy">簡單 (零基礎可做)</option>
+                            <option value="medium" selected>中等 (有基本廚藝)</option>
+                            <option value="hard">困難 (進階廚師)</option>
+                        </select>
+                    </div>
+                </div>
+ 
+                <!-- 飲食限制 -->
+                <div class="option-group">
+                    <label>🚫 飲食限制 (可多選)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="vegetarian" value="vegetarian" />
+                            <label for="vegetarian">素食</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="vegan" value="vegan" />
+                            <label for="vegan">純素</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="glutenfree" value="glutenfree" />
+                            <label for="glutenfree">無麩質</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="nospicy" value="nospicy" />
+                            <label for="nospicy">不辛辣</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="lowsalt" value="lowsalt" />
+                            <label for="lowsalt">低鹽</label>
+                        </div>
+                    </div>
+                </div>
+ 
+                <!-- 料理風格 -->
+                <div class="option-group" style="margin-top: 20px;">
+                    <label>✨ 料理風格</label>
+                    <select id="style">
+                        <option value="homestyle">家常菜 (溫暖、易上手)</option>
+                        <option value="healthy">健康菜 (營養、低脂)</option>
+                        <option value="creative" selected>創意菜 (新穎、出人意料)</option>
+                    </select>
+                </div>
+            </div>
+ 
+            <!-- 設備選項卡片 -->
+            <div class="card">
+                <div class="card-title">
+                    <span class="card-title-icon">🔧</span>
+                    可用廚房設備 (可選)
+                </div>
+                <p style="color: var(--text-light); font-size: 0.9em; margin-bottom: 15px;">選擇你家中有的廚房設備，以便推薦合適的烹飪方式</p>
+ 
+                <div class="equipment-grid">
+                    <div class="equipment-item">
+                        <input type="checkbox" id="stove" value="stove" />
+                        <label for="stove">🔥 瓦斯爐/電磁爐</label>
+                    </div>
+                    <div class="equipment-item">
+                        <input type="checkbox" id="oven" value="oven" />
+                        <label for="oven">🔪 烤箱</label>
+                    </div>
+                    <div class="equipment-item">
+                        <input type="checkbox" id="microwave" value="microwave" />
+                        <label for="microwave">📦 微波爐</label>
+                    </div>
+                    <div class="equipment-item">
+                        <input type="checkbox" id="ricecooker" value="ricecooker" />
+                        <label for="ricecooker">🍚 電鍋</label>
+                    </div>
+                    <div class="equipment-item">
+                        <input type="checkbox" id="slowcooker" value="slowcooker" />
+                        <label for="slowcooker">🍲 快煮鍋</label>
+                    </div>
+                    <div class="equipment-item">
+                        <input type="checkbox" id="airfryer" value="airfryer" />
+                        <label for="airfryer">🌪️ 氣炸鍋</label>
+                    </div>
+                    <div class="equipment-item">
+                        <input type="checkbox" id="blender" value="blender" />
+                        <label for="blender">🥤 果汁機</label>
+                    </div>
+                    <div class="equipment-item">
+                        <input type="checkbox" id="pressurecooker" value="pressurecooker" />
+                        <label for="pressurecooker">⚡ 高壓鍋</label>
+                    </div>
+                    <div class="equipment-item">
+                        <input type="checkbox" id="steamer" value="steamer" />
+                        <label for="steamer">💨 蒸鍋</label>
+                    </div>
+                    <div class="equipment-item">
+                        <input type="checkbox" id="grill" value="grill" />
+                        <label for="grill">🔥 烤架/火鍋</label>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- 生成按鈕 -->
+            <button class="btn-generate" onclick="generateRecipe()" id="generateBtn">
+                ✨ 生成創意食譜
+            </button>
+        </div>
+ 
+        <!-- 結果頁面 -->
+        <div id="resultSection" class="result-container">
+            <div class="recipe-header">
+                <div class="dish-name" id="dishName"></div>
+                <div class="dish-explanation" id="dishExplanation"></div>
+            </div>
+ 
+            <img id="dishImage" class="recipe-image" alt="料理圖片" />
+ 
+            <div class="recipe-content">
+                <!-- 食材列表 -->
+                <div>
+                    <div class="recipe-section-title">📋 食材</div>
+                    <ul id="ingredientsList" class="ingredients-list"></ul>
+                </div>
+ 
+                <!-- 步驟列表 -->
+                <div>
+                    <div class="recipe-section-title">👨‍🍳 烹飪步驟</div>
+                    <ol id="stepsList" class="steps-list"></ol>
+                </div>
+            </div>
+ 
+            <!-- 建議和營養 -->
+            <div class="card">
+                <div class="tips-box">
+                    <strong>💡 料理建議與替代食材</strong>
+                    <p id="tipsText" style="margin-top: 10px;"></p>
+                </div>
+                <div class="nutrition-highlight">
+                    <strong>🥗 營養亮點</strong>
+                    <p id="nutritionText" style="margin-top: 10px;"></p>
+                </div>
+            </div>
+ 
+            <!-- 食譜修改對話 -->
+            <div class="chat-section">
+                <div class="chat-title">
+                    <span>💬</span>
+                    繼續修改食譜
+                    <span class="chat-title-hint">直接對話調整，不需返回重新生成</span>
+                </div>
+                <div id="chatHistory" class="chat-history"></div>
+                <div class="chat-input-area">
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="例如：不要薑、改成無辣版本、再加入雞蛋..."
+                        autocomplete="off"
+                    />
+                    <button class="btn-chat-send" onclick="sendModification()" id="chatSendBtn">送出</button>
+                </div>
+            </div>
+
+            <!-- 返回按鈕 -->
+            <div class="button-group">
+                <button class="btn-secondary" onclick="resetRecipe()">← 返回修改</button>
+                <button class="btn-primary" onclick="saveScratchpad()">📝 保存到記事本</button>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- 載入屏幕 -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">AI 主廚正在創作...</div>
+        <div class="loading-subtext">分析食材 → 應用約束推理 → 生成創意食譜...</div>
+    </div>
+ 
+    <script src="app.js"></script>
+</body>
